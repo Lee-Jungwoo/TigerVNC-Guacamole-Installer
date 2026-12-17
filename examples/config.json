@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "profile": "hybrid",
+  "target": {
+    "mode": "local",
+    "distribution": "auto",
+    "os_family": "auto",
+    "architecture": "auto",
+    "package_manager": "auto",
+    "init_system": "auto",
+    "container_runtime": "auto",
+    "install_root": "/opt/urd",
+    "desktop_user": "guacdesk",
+    "create_user": true
+  },
+  "desktop": {
+    "enabled": true,
+    "environment": "xfce",
+    "display_server": "x11",
+    "display_manager": "none",
+    "session": "xfce",
+    "install_recommends": false
+  },
+  "vnc": {
+    "enabled": true,
+    "implementation": "tigervnc",
+    "mode": "virtual-session",
+    "bind_address": "127.0.0.1",
+    "port": 5901,
+    "display_number": 1,
+    "geometry": "1920x1080",
+    "depth": 24,
+    "authentication": "password",
+    "password_file": "/run/secrets/tvgi_vnc_password",
+    "service_scope": "system",
+    "view_only": false
+  },
+  "guacamole": {
+    "enabled": true,
+    "version": "1.6.0",
+    "deployment": "compose",
+    "web_bind_address": "127.0.0.1",
+    "web_port": 8080,
+    "guacd_bind_address": "127.0.0.1",
+    "guacd_port": 4822,
+    "context_path": "/guacamole/",
+    "admin_user": "guacadmin",
+    "admin_password_file": "/run/secrets/tvgi_guacamole_admin_password",
+    "extensions": [
+      "jdbc-postgresql"
+    ],
+    "log_level": "info",
+    "image_pull_policy": "if-not-present"
+  },
+  "database": {
+    "engine": "postgresql",
+    "deployment": "compose",
+    "image": "postgres:16-alpine",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "name": "guacamole_db",
+    "username": "guacamole_user",
+    "password_file": "/run/secrets/tvgi_postgresql_password",
+    "ssl_mode": "disable",
+    "expose_to_host": false,
+    "backup": true
+  },
+  "proxy": {
+    "provider": "nginx",
+    "deployment": "native",
+    "listen_address": "127.0.0.1",
+    "http_port": 80,
+    "https_port": 443,
+    "domain": "localhost",
+    "context_path": "/guacamole/",
+    "preserve_existing": true,
+    "trust_forwarded_headers": false,
+    "trusted_proxy_cidrs": [],
+    "websocket": true
+  },
+  "tls": {
+    "mode": "off",
+    "domains": [],
+    "agree_to_terms": false,
+    "acme_environment": "staging",
+    "redirect_http": false,
+    "hsts": false
+  },
+  "firewall": {
+    "mode": "none",
+    "provider": "auto",
+    "allow_http": false,
+    "allow_https": false,
+    "allow_ssh": true,
+    "allow_vnc": false,
+    "ssh_port": 22,
+    "source_cidrs": [],
+    "persist": true
+  },
+  "features": {
+    "audio": false,
+    "clipboard": false,
+    "file_transfer": false,
+    "printing": false,
+    "session_recording": false,
+    "browser": false,
+    "vscode": false,
+    "korean_input": false,
+    "korean_fonts": false,
+    "totp": false,
+    "sso": false
+  },
+  "custom": {
+    "enabled": false,
+    "packages": {
+      "desktop": [],
+      "vnc": [],
+      "guacamole": [],
+      "database": [],
+      "proxy": []
+    },
+    "services": {},
+    "desktop_session_command": []
+  }
+}
